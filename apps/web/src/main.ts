@@ -21,7 +21,7 @@ import {
 import { agentTools, connectMcpBridge, shareTools } from '@openpiano/agent'
 import { labels } from '@openpiano/motion'
 import type { View } from '@openpiano/motion'
-import { findPieceFromLocation, firstPiece, piecePath, pieces } from '@openpiano/score'
+import { findPieceFromLocation, firstPiece, pieceQueryPath, pieces } from '@openpiano/score'
 import type { Piece } from '@openpiano/score'
 import { imageUrl } from '@openpiano/stage'
 import { PlayerController } from './app/player'
@@ -83,7 +83,7 @@ function syncPieceUrl(piece: Piece | undefined, mode: 'replace' | 'push') {
   next.searchParams.delete('p')
   next.pathname = import.meta.env.BASE_URL
   const slugParam = piece
-    ? new URL(piecePath(piece), location.href).searchParams.get('piece')
+    ? new URL(pieceQueryPath(piece), location.href).searchParams.get('piece')
     : null
   if (slugParam) next.searchParams.set('piece', slugParam)
   const target = next.pathname + next.search + next.hash

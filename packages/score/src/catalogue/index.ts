@@ -81,6 +81,13 @@ export function pieceSlug(piece: Pick<Piece, 'path' | 'title'>): string {
 
 /** Canonical deep-link pathname for a built-in piece (e.g. `"/piece/041-fur-elise"`). */
 export const piecePath = (piece: Pick<Piece, 'path' | 'title'>): string =>
+  `/piece/${pieceSlug(piece)}`
+
+/**
+ * Static-host friendly deep link (GitHub Pages has no /piece/* routes or rewrites):
+ * a query link inside the app's base path, e.g. `/piyaster-piano/?piece=041-fur-elise`.
+ */
+export const pieceQueryPath = (piece: Pick<Piece, 'path' | 'title'>): string =>
   `${import.meta.env?.BASE_URL ?? '/'}?piece=${pieceSlug(piece)}`
 
 /** Resolve a deep-linked piece from a URL pathname (`/piece/041-fur-elise`) or query (`?piece=041`). */

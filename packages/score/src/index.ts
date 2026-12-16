@@ -28,6 +28,7 @@ export {
   normalizeSearchText,
   pieceId,
   piecePath,
+  pieceQueryPath,
   pieces,
   pieceSlug,
   pieceUrl,

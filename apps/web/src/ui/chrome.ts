@@ -1,4 +1,4 @@
-import { piecePath } from '@openpiano/score'
+import { pieceQueryPath } from '@openpiano/score'
 import type { MidiScore, Piece } from '@openpiano/score'
 import type { View } from '@openpiano/motion'
 import { labels } from '@openpiano/motion'
@@ -306,7 +306,7 @@ export function createChrome(onResize: () => void, onCloseManualPanels?: () => v
         creditLine.replaceChildren('MIDI by ', authorLink, ' · ', licenseLink)
         creditLine.hidden = false
 
-        const deepPath = piecePath(piece)
+        const deepPath = pieceQueryPath(piece)
         const deepUrl = new URL(deepPath, location.href).href
         const linkEl = document.createElement('a')
         linkEl.href = deepPath
