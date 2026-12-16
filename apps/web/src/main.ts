@@ -82,7 +82,9 @@ function syncPieceUrl(piece: Piece | undefined, mode: 'replace' | 'push') {
   next.searchParams.delete('piece')
   next.searchParams.delete('p')
   next.pathname = import.meta.env.BASE_URL
-  const slugParam = piece ? new URL(piecePath(piece), location.href).searchParams.get('piece') : null
+  const slugParam = piece
+    ? new URL(piecePath(piece), location.href).searchParams.get('piece')
+    : null
   if (slugParam) next.searchParams.set('piece', slugParam)
   const target = next.pathname + next.search + next.hash
   const current = location.pathname + location.search + location.hash

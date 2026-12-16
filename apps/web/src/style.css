@@ -2204,7 +2204,8 @@ progress::-moz-progress-bar {
 /* Piyaster Piano luxury branding */
 @font-face {
   font-family: 'Cormorant Garamond';
-  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff') format('woff');
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff')
+    format('woff');
   font-weight: 600;
   font-display: swap;
 }
@@ -2226,7 +2227,15 @@ progress::-moz-progress-bar {
   letter-spacing: 0.06em;
   font-size: 25px;
   line-height: 1;
-  background: linear-gradient(135deg, #f4e0a0 0%, #dcbb62 25%, #c9a54c 50%, #a5822e 72%, #e8cd80 88%, #c9a54c 100%);
+  background: linear-gradient(
+    135deg,
+    #f4e0a0 0%,
+    #dcbb62 25%,
+    #c9a54c 50%,
+    #a5822e 72%,
+    #e8cd80 88%,
+    #c9a54c 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -374,6 +374,16 @@ th {
 }
 
 /* Piyaster Piano branding */
-.brand img { border-radius: 6px; }
-.brand span { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: .04em; color: #d9b85e; }
-.credit-line { margin-top: 2.5rem; font-size: .9rem; opacity: .75; }
+.brand img {
+  border-radius: 6px;
+}
+.brand span {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.04em;
+  color: #d9b85e;
+}
+.credit-line {
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
