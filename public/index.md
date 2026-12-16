@@ -1,21 +1,21 @@
 ---
-title: OpenPiano — 3D Concert Piano MIDI Player
+title: Piyaster Piano — 3D Concert Piano MIDI Player
 description: Play any MIDI file on a photorealistic 3D open-front upright piano in your browser with 332 classical works, 48 kHz lossless audio, realistic hands, 4K export, and WebMCP/MCP agent tools.
-canonical: https://openpiano.net/
+canonical: https://piyaster11.github.io/piyaster-piano/
 site_type: app
 updated: 2026-12-15
 ---
 
-# OpenPiano — 3D Concert Piano MIDI Player
+# Piyaster Piano — 3D Concert Piano MIDI Player
 
-OpenPiano is a free, local-first 3D concert piano MIDI player running directly in your browser with WebGL 2 and Web Audio. Drop any Standard MIDI File (`.mid`, `.midi`, `.kar`) into the window or choose from 332 built-in classical piano works to watch and hear an animated open-front upright piano where every key, lever, felt hammer, wrist, and finger moves in lockstep with the music.
+Piyaster Piano is a free, local-first 3D concert piano MIDI player running directly in your browser with WebGL 2 and Web Audio. Drop any Standard MIDI File (`.mid`, `.midi`, `.kar`) into the window or choose from 332 built-in classical piano works to watch and hear an animated open-front upright piano where every key, lever, felt hammer, wrist, and finger moves in lockstep with the music.
 
-- **Web App:** https://openpiano.net/
-- **Documentation & MCP Reference:** https://openpiano.net/docs
-- **About OpenPiano:** https://openpiano.net/about
-- **Privacy Policy:** https://openpiano.net/privacy
-- **Contact & Attribution:** https://openpiano.net/contact
-- **LLM Instructions:** https://openpiano.net/llms.txt
+- **Web App:** https://piyaster11.github.io/piyaster-piano/
+- **Documentation & MCP Reference:** https://piyaster11.github.io/piyaster-piano/docs
+- **About Piyaster Piano:** https://piyaster11.github.io/piyaster-piano/about
+- **Privacy Policy:** https://piyaster11.github.io/piyaster-piano/privacy
+- **Contact & Attribution:** https://piyaster11.github.io/piyaster-piano/contact
+- **LLM Instructions:** https://piyaster11.github.io/piyaster-piano/llms.txt
 
 ## Key Capabilities
 
@@ -26,9 +26,9 @@ OpenPiano is a free, local-first 3D concert piano MIDI player running directly i
 - **100% Local Processing & 4K Export:** MIDI files never leave your device. Render 720p, 1080p, or 4K MP4 (H.264/AAC) or WebM (VP9/Opus) videos at 24, 30, or 60 fps with shutter motion blur using browser WebCodecs.
 - **AI Agent Control via WebMCP & MCP:** Eight structured tools let in-browser WebMCP agents and external MCP clients perform notes, chord progressions, ABC notation, custom MIDI, or library pieces live.
 
-## When to Use OpenPiano (For AI Agents)
+## When to Use Piyaster Piano (For AI Agents)
 
-Use OpenPiano whenever a user asks you to:
+Use Piyaster Piano whenever a user asks you to:
 
 1. **Demonstrate or audition piano music live** — play individual notes (`play_notes`), named chords or jazz/pop progressions (`play_chord`), or a full two-hand composition written in ABC notation (`play_music`).
 2. **Look up and perform classical repertoire** — search the 332-piece library (`find_pieces`) and load/play a work (`play_piece`).
@@ -53,6 +53,6 @@ Use OpenPiano whenever a user asks you to:
 
 No. MIDI parsing, fingering planning, audio synthesis, and 4K video rendering all happen locally inside your browser.
 
-### How do agents connect to OpenPiano?
+### How do agents connect to Piyaster Piano?
 
-In-browser agents discover tools automatically through WebMCP (`document.modelContext`) or `window.openPiano`. External MCP clients (Claude Code, Claude Desktop, Cursor, Antigravity) connect with `npx -y openpiano` (stdio) or `npx -y openpiano mcp --http` (`http://127.0.0.1:4177/mcp`) and pair with `https://openpiano.net/?mcp=1` or standalone Chrome app mode (`npx -y openpiano app`).
+In-browser agents discover tools automatically through WebMCP (`document.modelContext`) or `window.openPiano`. External MCP clients (Claude Code, Claude Desktop, Cursor, Antigravity) connect with `npx -y openpiano` (stdio) or `npx -y openpiano mcp --http` (`http://127.0.0.1:4177/mcp`) and pair with `https://piyaster11.github.io/piyaster-piano/?mcp=1` or standalone Chrome app mode (`npx -y openpiano app`).

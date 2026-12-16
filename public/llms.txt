@@ -1,10 +1,10 @@
-# OpenPiano
+# Piyaster Piano
 
-> OpenPiano (https://openpiano.net) is a free, local-first 3D concert piano MIDI player running in WebGL 2 and Web Audio. It renders an open-front upright piano with moving keys, felt hammers, and biomechanically animated hands synchronized to 48 kHz lossless Accurate-Salamander Grand Piano audio, ships 332 classical piano works, supports client-side 4K video export, and exposes eight structured WebMCP and MCP tools so AI agents can compose and play piano live.
+> Piyaster Piano (https://piyaster11.github.io/piyaster-piano) is a free, local-first 3D concert piano MIDI player running in WebGL 2 and Web Audio. It renders an open-front upright piano with moving keys, felt hammers, and biomechanically animated hands synchronized to 48 kHz lossless Accurate-Salamander Grand Piano audio, ships 332 classical piano works, supports client-side 4K video export, and exposes eight structured WebMCP and MCP tools so AI agents can compose and play piano live.
 
-## When to Use OpenPiano
+## When to Use Piyaster Piano
 
-Reach for OpenPiano when a user asks an AI agent to:
+Reach for Piyaster Piano when a user asks an AI agent to:
 
 - **Demonstrate or audition piano music live** — play scales, melodies, voicings, named chord progressions (`play_notes`, `play_chord`), or original two-hand compositions in ABC notation or MIDI (`play_music`).
 - **Search and perform classical piano repertoire** — look up any of 332 built-in classical works by Bach, Beethoven, Chopin, Debussy, Liszt, Mozart, Rachmaninoff, Schubert, Schumann, or Tchaikovsky (`find_pieces`, `play_piece`).
@@ -15,28 +15,28 @@ Prefer `play_music` with **ABC notation** (`V:1` right hand, `V:2 clef=bass` lef
 
 ## Core Pages
 
-- [OpenPiano 3D Player](https://openpiano.net/): Interactive WebGL 2 upright piano MIDI player (supports `Accept: text/markdown` and `/index.md`)
-- [Documentation, Shortcuts & WebMCP / MCP Reference](https://openpiano.net/docs): Full guide to keyboard shortcuts, camera views, local 4K video export, and all eight WebMCP/MCP tools
-- [About OpenPiano](https://openpiano.net/about): System architecture, biomechanical fingering solver, 48 kHz audio engine, and classical repertoire credits
-- [Privacy Policy](https://openpiano.net/privacy): Local-first guarantee — MIDI files and exported videos never leave the browser
-- [Contact & Attribution](https://openpiano.net/contact): GitHub (`github.com/qiao`), X (`x.com/xueqiaoxu`), bug reporting guidelines, and license credits
+- [Piyaster Piano 3D Player](https://piyaster11.github.io/piyaster-piano/): Interactive WebGL 2 upright piano MIDI player (supports `Accept: text/markdown` and `/index.md`)
+- [Documentation, Shortcuts & WebMCP / MCP Reference](https://piyaster11.github.io/piyaster-piano/docs): Full guide to keyboard shortcuts, camera views, local 4K video export, and all eight WebMCP/MCP tools
+- [About Piyaster Piano](https://piyaster11.github.io/piyaster-piano/about): System architecture, biomechanical fingering solver, 48 kHz audio engine, and classical repertoire credits
+- [Privacy Policy](https://piyaster11.github.io/piyaster-piano/privacy): Local-first guarantee — MIDI files and exported videos never leave the browser
+- [Contact & Attribution](https://piyaster11.github.io/piyaster-piano/contact): GitHub (`github.com/qiao`), X (`x.com/xueqiaoxu`), bug reporting guidelines, and license credits
 
 ## Markdown & Machine-Readable Endpoints
 
-- [OpenPiano CLI & MCP Package (`openpiano` on npm)](https://www.npmjs.com/package/openpiano): Run `npx -y openpiano` for stdio MCP, `npx -y openpiano app` for Chrome standalone app mode, `npx -y openpiano mcp --http` for Streamable HTTP, or `npx -y openpiano pieces <query>` from the terminal
-- [OpenAPI 3.1 Specification](https://openpiano.net/openapi.json): Public REST API (`/api/v1/pieces`, `/api/v1/composers`, `/api/v1/tools`, `/api/v1/health`) with structured JSON error responses
-- [Streamable HTTP MCP Endpoint](https://openpiano.net/mcp): Live remote MCP JSON-RPC 2.0 server (`initialize`, `tools/list`, `tools/call`, `resources/list`, `prompts/list`)
-- [MCP Manifest](https://openpiano.net/.well-known/mcp.json): Standard MCP server manifest pointing to `https://openpiano.net/mcp`
-- [MCP Server Card](https://openpiano.net/.well-known/mcp/server-card.json): Detailed MCP server descriptor and tool definitions
-- [A2A Agent Card](https://openpiano.net/.well-known/agent-card.json): Agent-to-Agent discovery metadata and capabilities
-- [API Catalog (RFC 9727)](https://openpiano.net/.well-known/api-catalog): Linkset index of REST and MCP endpoints
-- [Homepage (Markdown)](https://openpiano.net/index.md): Structured Markdown summary with YAML frontmatter
-- [Documentation (Markdown)](https://openpiano.net/docs.md): Full API, WebMCP, and MCP documentation in Markdown
-- [Complete LLM Reference](https://openpiano.net/llms-full.txt): Single-file technical specification, all tool schemas, and composition examples
-- [Agent Integration Guide](https://openpiano.net/agents.md): Concise instructions for WebMCP and external MCP clients
-- [XML Sitemap](https://openpiano.net/sitemap.xml): Canonical page index with freshness dates
+- [Piyaster Piano CLI & MCP Package (`openpiano` on npm)](https://www.npmjs.com/package/openpiano): Run `npx -y openpiano` for stdio MCP, `npx -y openpiano app` for Chrome standalone app mode, `npx -y openpiano mcp --http` for Streamable HTTP, or `npx -y openpiano pieces <query>` from the terminal
+- [OpenAPI 3.1 Specification](https://piyaster11.github.io/piyaster-piano/openapi.json): Public REST API (`/api/v1/pieces`, `/api/v1/composers`, `/api/v1/tools`, `/api/v1/health`) with structured JSON error responses
+- [Streamable HTTP MCP Endpoint](https://piyaster11.github.io/piyaster-piano/mcp): Live remote MCP JSON-RPC 2.0 server (`initialize`, `tools/list`, `tools/call`, `resources/list`, `prompts/list`)
+- [MCP Manifest](https://piyaster11.github.io/piyaster-piano/.well-known/mcp.json): Standard MCP server manifest pointing to `https://piyaster11.github.io/piyaster-piano/mcp`
+- [MCP Server Card](https://piyaster11.github.io/piyaster-piano/.well-known/mcp/server-card.json): Detailed MCP server descriptor and tool definitions
+- [A2A Agent Card](https://piyaster11.github.io/piyaster-piano/.well-known/agent-card.json): Agent-to-Agent discovery metadata and capabilities
+- [API Catalog (RFC 9727)](https://piyaster11.github.io/piyaster-piano/.well-known/api-catalog): Linkset index of REST and MCP endpoints
+- [Homepage (Markdown)](https://piyaster11.github.io/piyaster-piano/index.md): Structured Markdown summary with YAML frontmatter
+- [Documentation (Markdown)](https://piyaster11.github.io/piyaster-piano/docs.md): Full API, WebMCP, and MCP documentation in Markdown
+- [Complete LLM Reference](https://piyaster11.github.io/piyaster-piano/llms-full.txt): Single-file technical specification, all tool schemas, and composition examples
+- [Agent Integration Guide](https://piyaster11.github.io/piyaster-piano/agents.md): Concise instructions for WebMCP and external MCP clients
+- [XML Sitemap](https://piyaster11.github.io/piyaster-piano/sitemap.xml): Canonical page index with freshness dates
 
 ## Optional
 
-- [Music & Soundbank Credits](https://openpiano.net/music/credits.txt): Accurate-Salamander Grand Piano V6.3 (CC BY 3.0) and Classical Piano MIDI Page (CC BY-SA 3.0 DE) attribution
-- [3D Model Credits](https://openpiano.net/stage/credits.txt): Hand base mesh attribution
+- [Music & Soundbank Credits](https://piyaster11.github.io/piyaster-piano/music/credits.txt): Accurate-Salamander Grand Piano V6.3 (CC BY 3.0) and Classical Piano MIDI Page (CC BY-SA 3.0 DE) attribution
+- [3D Model Credits](https://piyaster11.github.io/piyaster-piano/stage/credits.txt): Hand base mesh attribution

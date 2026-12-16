@@ -1,14 +1,14 @@
 ---
-title: OpenPiano Documentation — Player Guide, WebMCP & MCP Reference
+title: Piyaster Piano Documentation — Player Guide, WebMCP & MCP Reference
 description: Keyboard shortcuts, camera views, local 4K video export, all eight WebMCP and MCP tools, ABC notation guide, and machine-readable discovery endpoints.
-canonical: https://openpiano.net/docs
+canonical: https://piyaster11.github.io/piyaster-piano/docs
 site_type: app
 updated: 2026-12-15
 ---
 
-# OpenPiano Documentation
+# Piyaster Piano Documentation
 
-Complete guide to the OpenPiano player, keyboard shortcuts, local 4K video export, and programmatic AI agent control via WebMCP and the Model Context Protocol (MCP).
+Complete guide to the Piyaster Piano player, keyboard shortcuts, local 4K video export, and programmatic AI agent control via WebMCP and the Model Context Protocol (MCP).
 
 ## Keyboard Shortcuts
 
@@ -89,7 +89,7 @@ Add the published [`openpiano`](https://www.npmjs.com/package/openpiano) npm pac
 }
 ```
 
-Or start the Streamable HTTP endpoint at `http://127.0.0.1:4177/mcp` via `npx -y openpiano mcp --http`, launch OpenPiano as a standalone Chrome app window with `npx -y openpiano app` (or `npx -y openpiano mcp --http --app`), search pieces with `npx -y openpiano pieces chopin`, or open `https://openpiano.net/?mcp=1` (`npx -y openpiano open`) to bridge the hosted browser tab to your local MCP server.
+Or start the Streamable HTTP endpoint at `http://127.0.0.1:4177/mcp` via `npx -y openpiano mcp --http`, launch Piyaster Piano as a standalone Chrome app window with `npx -y openpiano app` (or `npx -y openpiano mcp --http --app`), search pieces with `npx -y openpiano pieces chopin`, or open `https://piyaster11.github.io/piyaster-piano/?mcp=1` (`npx -y openpiano open`) to bridge the hosted browser tab to your local MCP server.
 
 ## Local 4K Video Export
 
@@ -97,7 +97,7 @@ Open **Export video** in the header to render sample-accurate 48 kHz stereo audi
 
 ## Public REST API & Remote Streamable HTTP MCP
 
-OpenPiano exposes a public read-only JSON API described by `/openapi.json` and a live Streamable HTTP MCP server at `https://openpiano.net/mcp`:
+Piyaster Piano exposes a public read-only JSON API described by `/openapi.json` and a live Streamable HTTP MCP server at `https://piyaster11.github.io/piyaster-piano/mcp`:
 
 - `GET /api/v1/pieces?q=chopin&limit=10` — Search all 332 classical piano works
 - `GET /api/v1/pieces/{id}` — Metadata, duration, and direct MIDI URL for one piece

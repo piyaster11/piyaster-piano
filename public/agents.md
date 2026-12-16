@@ -1,22 +1,22 @@
 ---
-title: OpenPiano Agent Integration Guide (agents.md)
-description: Concise operating instructions for AI agents interacting with OpenPiano via WebMCP, MCP, or Markdown content negotiation.
-canonical: https://openpiano.net/agents.md
+title: Piyaster Piano Agent Integration Guide (agents.md)
+description: Concise operating instructions for AI agents interacting with Piyaster Piano via WebMCP, MCP, or Markdown content negotiation.
+canonical: https://piyaster11.github.io/piyaster-piano/agents.md
 updated: 2026-12-15
 ---
 
-# OpenPiano — Agent Integration Guide
+# Piyaster Piano — Agent Integration Guide
 
-OpenPiano (`https://openpiano.net`) is a browser-based 3D concert piano MIDI player built for both humans and AI agents.
+Piyaster Piano (`https://piyaster11.github.io/piyaster-piano`) is a browser-based 3D concert piano MIDI player built for both humans and AI agents.
 
-## When to Use OpenPiano
+## When to Use Piyaster Piano
 
-Invoke OpenPiano whenever a user asks you to play piano notes, demonstrate chord voicings or progressions, perform an original two-hand composition, search or play classical piano repertoire, or inspect realistic piano fingering from multiple camera angles.
+Invoke Piyaster Piano whenever a user asks you to play piano notes, demonstrate chord voicings or progressions, perform an original two-hand composition, search or play classical piano repertoire, or inspect realistic piano fingering from multiple camera angles.
 
-## How to Control OpenPiano
+## How to Control Piyaster Piano
 
 1. **In-browser agents (WebMCP):** Discover all eight tools directly via `document.modelContext` or call `window.openPiano.callTool(name, args)`.
-2. **External agents (MCP / CLI):** Run the published npm package `npx -y openpiano` (stdio or `npx -y openpiano mcp --http` at `http://127.0.0.1:4177/mcp`) and pair with `https://openpiano.net/?mcp=1` or launch Chrome standalone app mode with `npx -y openpiano app`. You can also search pieces or play chords directly from a terminal via `npx -y openpiano pieces <query>` and `npx -y openpiano play "<chord>"`.
+2. **External agents (MCP / CLI):** Run the published npm package `npx -y openpiano` (stdio or `npx -y openpiano mcp --http` at `http://127.0.0.1:4177/mcp`) and pair with `https://piyaster11.github.io/piyaster-piano/?mcp=1` or launch Chrome standalone app mode with `npx -y openpiano app`. You can also search pieces or play chords directly from a terminal via `npx -y openpiano pieces <query>` and `npx -y openpiano play "<chord>"`.
 3. **Reading documentation:** Send `Accept: text/markdown` to `/`, `/docs`, `/about`, `/privacy`, or `/contact`, or fetch `/llms.txt` and `/llms-full.txt`.
 
 ## Best Practices for Agents

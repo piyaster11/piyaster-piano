@@ -1,6 +1,24 @@
 <div align="center">
 
-<img src="public/mark.svg" alt="OpenPiano" width="52" height="52" />
+<img src="docs/media/piyaster-logo.png" alt="Piyaster Piano" width="640" />
+
+# Piyaster Piano
+
+**Play any piano MIDI file on a photorealistic 3D open-front upright piano in your browser.**
+
+▶ **Live:** https://piyaster11.github.io/piyaster-piano/
+
+> Based on OpenPiano by qiao (github.com/qiao/openpiano) · MIT License. Rebranded and adapted for GitHub Pages hosting by piyaster11.
+
+</div>
+
+---
+
+## Original project README (OpenPiano)
+
+<div align="center">
+
+<img src="public/mark.svg" alt="Piyaster Piano" width="52" height="52" />
 
 # OpenPiano
 

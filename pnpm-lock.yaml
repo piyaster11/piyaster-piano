@@ -90,6 +90,12 @@ importers:
       '@fontsource-variable/newsreader':
         specifier: 'catalog:'
         version: 5.3.1
+      '@fontsource/cinzel':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/cormorant-garamond':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@openpiano/agent':
         specifier: workspace:*
         version: link:../../packages/agent
@@ -385,6 +391,12 @@ packages:
 
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+
+  '@fontsource/cinzel@5.3.1':
+    resolution: {integrity: sha512-ufbWVewK5gDCQ2PFu4JX2jQ6IQxXyyLfcLBTHew8DXnF20/sXwewVK/mE1awA4/c03zKSJk5L/YxwEwcBRXmzg==}
+
+  '@fontsource/cormorant-garamond@5.3.1':
+    resolution: {integrity: sha512-p4s1hwOL1LRi3yttsa53gytDm1PwcBI7ImJ5K/IRtLOxajZCCaQKLsNPE6VBs4e2YL3WkB6vEMon5ocHqPeO6w==}
 
   '@hono/node-server@2.1.12':
     resolution: {integrity: sha512-OgjlUO5pFUPNRYfymDdtefyUZyzD8cEf5PspbyL/zypoJpQnJVpkllrVA52JUhIM4te4f7atommq9hqij4MqHQ==}
@@ -1345,6 +1357,10 @@ snapshots:
   '@fontsource-variable/dm-sans@5.3.1': {}
 
   '@fontsource-variable/newsreader@5.3.1': {}
+
+  '@fontsource/cinzel@5.3.1': {}
+
+  '@fontsource/cormorant-garamond@5.3.1': {}
 
   '@hono/node-server@2.1.12(hono@4.13.27)':
     dependencies:

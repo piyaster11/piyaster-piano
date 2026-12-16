@@ -13,6 +13,8 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "catalog:",
     "@fontsource-variable/newsreader": "catalog:",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@openpiano/agent": "workspace:*",
     "@openpiano/audio": "workspace:*",
     "@openpiano/fingering": "workspace:*",

@@ -1,9 +1,9 @@
 {
-  "name": "OpenPiano — 3D Concert Piano MIDI Player",
-  "short_name": "OpenPiano",
+  "name": "Piyaster Piano — 3D Concert Piano MIDI Player",
+  "short_name": "Piyaster Piano",
   "description": "Play any MIDI file on a photorealistic 3D open-front upright piano in your browser with 48 kHz lossless audio, realistic hands, 4K export, and WebMCP/MCP control.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "/piyaster-piano/",
+  "scope": "/piyaster-piano/",
   "display": "standalone",
   "background_color": "#050403",
   "theme_color": "#080909",

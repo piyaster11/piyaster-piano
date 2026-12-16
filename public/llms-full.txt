@@ -1,19 +1,19 @@
-# OpenPiano — Complete Technical & AI Agent Reference
+# Piyaster Piano — Complete Technical & AI Agent Reference
 
-> Canonical URL: https://openpiano.net/
-> Documentation: https://openpiano.net/docs
-> Contact: https://openpiano.net/contact (github.com/qiao · x.com/xueqiaoxu)
+> Canonical URL: https://piyaster11.github.io/piyaster-piano/
+> Documentation: https://piyaster11.github.io/piyaster-piano/docs
+> Contact: https://piyaster11.github.io/piyaster-piano/contact (github.com/qiao · x.com/xueqiaoxu)
 > Updated: 2026-12-15
 
 ## Overview
 
-OpenPiano is a free, local-first 3D concert piano MIDI player running inside modern browsers (WebGL 2 + Web Audio API; optional WebCodecs for local MP4/WebM export). It renders an open-front upright piano with 88 animated keys, levers, wippens, felt hammers, and two biomechanically rigged hands driven by a dynamic-programming fingering solver and collision-free inverse kinematics.
+Piyaster Piano is a free, local-first 3D concert piano MIDI player running inside modern browsers (WebGL 2 + Web Audio API; optional WebCodecs for local MP4/WebM export). It renders an open-front upright piano with 88 animated keys, levers, wippens, felt hammers, and two biomechanically rigged hands driven by a dynamic-programming fingering solver and collision-free inverse kinematics.
 
 Audio is synthesized from 550 lossless 48 kHz 16-bit stereo FLAC samples from Accurate-Salamander Grand Piano V6.3 (CC BY 3.0), spanning 16 velocity layers, per-key tuning, 3-layer sympathetic damper release resonances, and authentic key and pedal mechanics. 332 classical piano works across 25 composers are built in (CC BY-SA 3.0 Germany).
 
-## When to Use OpenPiano
+## When to Use Piyaster Piano
 
-Use OpenPiano when a user wants to:
+Use Piyaster Piano when a user wants to:
 1. Hear and watch live piano notes, chords, chord progressions, or full two-hand compositions (`play_notes`, `play_chord`, `play_music`).
 2. Browse and perform classical piano works from the 332-piece library (`find_pieces`, `play_piece`).
 3. Visualize realistic piano fingering, hand posture, and upright hammer action from six camera angles (`configure_player`).
@@ -22,13 +22,13 @@ Use OpenPiano when a user wants to:
 ## Connection Methods
 
 ### 1. In-Browser WebMCP (Recommended for Browser Agents)
-OpenPiano automatically registers all eight tools via `document.modelContext.registerTool` (with fallback to `navigator.modelContext`) and mirrors them at `window.openPiano.callTool(name, args)` and `window.openPiano.listTools()`.
+Piyaster Piano automatically registers all eight tools via `document.modelContext.registerTool` (with fallback to `navigator.modelContext`) and mirrors them at `window.openPiano.callTool(name, args)` and `window.openPiano.listTools()`.
 
 ### 2. Official CLI & External MCP Server (`openpiano` on npm)
 - **Zero-clone stdio transport:** `npx -y openpiano` (or `pnpm mcp` inside a local checkout)
 - **Streamable HTTP transport:** `npx -y openpiano mcp --http` -> `http://127.0.0.1:4177/mcp`
 - **CLI shortcuts:** `npx -y openpiano app` (Chrome standalone app window), `npx -y openpiano pieces <query>`, `npx -y openpiano play "Dm9 | G13 | Cmaj9"`, `npx -y openpiano open`
-- **Browser bridge:** Loopback WebSocket at `ws://127.0.0.1:4177/ws`. Open `https://openpiano.net/?mcp=1` to pair the hosted web app with your local MCP server (tabs on `localhost` / `127.0.0.1` auto-connect unless `?mcp=off` is set).
+- **Browser bridge:** Loopback WebSocket at `ws://127.0.0.1:4177/ws`. Open `https://piyaster11.github.io/piyaster-piano/?mcp=1` to pair the hosted web app with your local MCP server (tabs on `localhost` / `127.0.0.1` auto-connect unless `?mcp=off` is set).
 - **MCP Resources:** `openpiano://state`, `openpiano://library`, `openpiano://guide/composing`
 - **MCP Prompts:** `play-chord-progression`, `compose-piano-piece`
 
@@ -100,11 +100,11 @@ Every tool returns JSON with `ok: boolean`. If `ok` is `false`, `error` explains
 
 ## Machine-Readable Endpoints
 
-- `https://openpiano.net/llms.txt`
-- `https://openpiano.net/llms-full.txt`
-- `https://openpiano.net/.well-known/mcp/server-card.json`
-- `https://openpiano.net/.well-known/agent-card.json`
-- `https://openpiano.net/.well-known/api-catalog`
-- `https://openpiano.net/sitemap.xml`
-- `https://openpiano.net/robots.txt`
+- `https://piyaster11.github.io/piyaster-piano/llms.txt`
+- `https://piyaster11.github.io/piyaster-piano/llms-full.txt`
+- `https://piyaster11.github.io/piyaster-piano/.well-known/mcp/server-card.json`
+- `https://piyaster11.github.io/piyaster-piano/.well-known/agent-card.json`
+- `https://piyaster11.github.io/piyaster-piano/.well-known/api-catalog`
+- `https://piyaster11.github.io/piyaster-piano/sitemap.xml`
+- `https://piyaster11.github.io/piyaster-piano/robots.txt`
 - Content negotiation: send `Accept: text/markdown` to `/`, `/about`, `/docs`, `/contact`, `/privacy`, or any unknown path (returns HTTP 404 Markdown).

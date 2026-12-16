@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "OpenPiano Public Catalog & Agent API",
+    "title": "Piyaster Piano Public Catalog & Agent API",
     "version": "1.0.0",
-    "summary": "Read-only catalog, composer, and WebMCP/MCP tool discovery API for OpenPiano.",
-    "description": "Query OpenPiano's 332 verified classical piano MIDI works, 25 composers, service health, and WebMCP/MCP tool metadata. Versioned via URL path (/api/v1) with a minimum 180-day deprecation window signaled by RFC 9745 Deprecation and RFC 8594 Sunset headers. Standard RateLimit headers are included on every response, and all error responses return structured JSON with error codes and resolution hints.",
+    "summary": "Read-only catalog, composer, and WebMCP/MCP tool discovery API for Piyaster Piano.",
+    "description": "Query Piyaster Piano's 332 verified classical piano MIDI works, 25 composers, service health, and WebMCP/MCP tool metadata. Versioned via URL path (/api/v1) with a minimum 180-day deprecation window signaled by RFC 9745 Deprecation and RFC 8594 Sunset headers. Standard RateLimit headers are included on every response, and all error responses return structured JSON with error codes and resolution hints.",
     "contact": {
-      "name": "OpenPiano",
-      "url": "https://openpiano.net/contact"
+      "name": "Piyaster Piano",
+      "url": "https://piyaster11.github.io/piyaster-piano/contact"
     },
     "license": {
       "name": "CC BY-SA 3.0 DE (MIDI catalog metadata)",
@@ -16,15 +16,15 @@
   },
   "servers": [
     {
-      "url": "https://openpiano.net/api/v1",
-      "description": "OpenPiano production read API"
+      "url": "https://piyaster11.github.io/piyaster-piano/api/v1",
+      "description": "Piyaster Piano production read API"
     }
   ],
   "paths": {
     "/health": {
       "get": {
         "operationId": "getHealth",
-        "summary": "Check OpenPiano API status and catalog counts",
+        "summary": "Check Piyaster Piano API status and catalog counts",
         "description": "Returns service health, version, built-in piece and composer counts, audio specification, and links to the live MCP endpoint and OpenAPI document.",
         "parameters": [
           {
@@ -156,7 +156,7 @@
       "get": {
         "operationId": "listComposers",
         "summary": "List all composers in the built-in repertoire",
-        "description": "Returns all 25 classical composers represented in OpenPiano along with piece counts and total duration in seconds.",
+        "description": "Returns all 25 classical composers represented in Piyaster Piano along with piece counts and total duration in seconds.",
         "parameters": [
           {
             "name": "sort",
@@ -190,7 +190,7 @@
       "get": {
         "operationId": "listAgentTools",
         "summary": "List WebMCP and MCP piano performance tools",
-        "description": "Returns the catalog of 11 AI agent tools supported by OpenPiano (8 interactive WebMCP/local MCP tools plus 3 remote-only catalog discovery tools).",
+        "description": "Returns the catalog of 11 AI agent tools supported by Piyaster Piano (8 interactive WebMCP/local MCP tools plus 3 remote-only catalog discovery tools).",
         "parameters": [
           {
             "name": "transport",
@@ -274,7 +274,7 @@
           "playUrl": {
             "type": "string",
             "format": "uri",
-            "example": "https://openpiano.net/piece/041-fur-elise"
+            "example": "https://piyaster11.github.io/piyaster-piano/piece/041-fur-elise"
           },
           "midiUrl": { "type": "string", "format": "uri" },
           "author": { "type": "string", "example": "Bernd Krueger" },

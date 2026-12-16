@@ -4,48 +4,47 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#080909" />
-    <title>OpenPiano API, WebMCP &amp; MCP Documentation</title>
+    <title>Piyaster Piano API, WebMCP &amp; MCP Documentation</title>
     <meta
       name="description"
-      content="Complete OpenPiano documentation: keyboard shortcuts, six camera angles, 4K video export, all eight WebMCP and MCP tools, ABC notation examples, and machine-readable endpoints."
+      content="Complete Piyaster Piano documentation: keyboard shortcuts, six camera angles, 4K video export, all eight WebMCP and MCP tools, ABC notation examples, and machine-readable endpoints."
     />
     <meta name="robots" content="index, follow" />
     <meta name="is-agentic-site-type" content="app" />
-    <link rel="canonical" href="https://openpiano.net/docs" />
+    <link rel="canonical" href="https://piyaster11.github.io/piyaster-piano/docs" />
     <link
       rel="alternate"
       type="text/markdown"
-      href="https://openpiano.net/docs.md"
-      title="OpenPiano Documentation (Markdown)"
+      href="https://piyaster11.github.io/piyaster-piano/docs.md"
+      title="Piyaster Piano Documentation (Markdown)"
     />
     <link rel="icon" type="image/svg+xml" href="/mark.svg?v=7" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="OpenPiano" />
-    <meta property="og:url" content="https://openpiano.net/docs" />
-    <meta property="og:title" content="OpenPiano Documentation — WebMCP, MCP &amp; Player Guide" />
+    <meta property="og:site_name" content="Piyaster Piano" />
+    <meta property="og:url" content="https://piyaster11.github.io/piyaster-piano/docs" />
+    <meta property="og:title" content="Piyaster Piano Documentation — WebMCP, MCP &amp; Player Guide" />
     <meta
       property="og:description"
-      content="Learn how to use OpenPiano, export 4K piano videos, and connect browser or external AI agents via WebMCP and the Model Context Protocol (MCP)."
+      content="Learn how to use Piyaster Piano, export 4K piano videos, and connect browser or external AI agents via WebMCP and the Model Context Protocol (MCP)."
     />
-    <meta property="og:image" content="https://openpiano.net/og-image.jpg?v=2" />
+    <meta property="og:image" content="https://piyaster11.github.io/piyaster-piano/og-image.jpg?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://openpiano.net/og-image.jpg?v=2" />
+    <meta name="twitter:image" content="https://piyaster11.github.io/piyaster-piano/og-image.jpg?v=2" />
     <link rel="stylesheet" href="/pages.css" />
-    <script defer src="/_vercel/insights/script.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "OpenPiano Documentation — Player Guide, WebMCP & MCP Tools",
-        "url": "https://openpiano.net/docs",
-        "description": "Reference documentation for OpenPiano keyboard shortcuts, camera views, video export, WebMCP browser tools, and Model Context Protocol (MCP) integration.",
-        "author": { "@type": "Organization", "name": "OpenPiano", "url": "https://openpiano.net/" },
+        "headline": "Piyaster Piano Documentation — Player Guide, WebMCP & MCP Tools",
+        "url": "https://piyaster11.github.io/piyaster-piano/docs",
+        "description": "Reference documentation for Piyaster Piano keyboard shortcuts, camera views, video export, WebMCP browser tools, and Model Context Protocol (MCP) integration.",
+        "author": { "@type": "Organization", "name": "Piyaster Piano", "url": "https://piyaster11.github.io/piyaster-piano/" },
         "publisher": {
           "@type": "Organization",
-          "name": "OpenPiano",
-          "url": "https://openpiano.net/",
-          "logo": "https://openpiano.net/icon-512.png"
+          "name": "Piyaster Piano",
+          "url": "https://piyaster11.github.io/piyaster-piano/",
+          "logo": "https://piyaster11.github.io/piyaster-piano/icon-512.png"
         },
         "inLanguage": "en"
       }
@@ -56,7 +55,7 @@
       <div class="header-inner">
         <a class="brand" href="/">
           <img src="/mark.svg?v=7" alt="" width="26" height="26" />
-          <span>OpenPiano</span>
+          <span>Piyaster Piano</span>
         </a>
         <nav class="nav" aria-label="Primary navigation">
           <a href="/about">About</a>
@@ -70,10 +69,10 @@
 
     <main>
       <p class="eyebrow">Documentation</p>
-      <h1>OpenPiano API, WebMCP &amp; MCP Reference</h1>
+      <h1>Piyaster Piano API, WebMCP &amp; MCP Reference</h1>
       <p class="lead">
         Everything you need to perform MIDI files, explore 332 classical scores, export 4K videos,
-        and let AI agents compose and play live on OpenPiano over WebMCP or the Model Context
+        and let AI agents compose and play live on Piyaster Piano over WebMCP or the Model Context
         Protocol (MCP).
       </p>
 
@@ -133,7 +132,7 @@
 
       <h2>WebMCP &amp; MCP Agent Tools</h2>
       <p>
-        OpenPiano registers eight tools automatically in the browser through
+        Piyaster Piano registers eight tools automatically in the browser through
         <code>document.modelContext.registerTool</code> (WebMCP), exposes them to page scripts at
         <code>window.openPiano</code>, and bridges them to external desktop/CLI agents via
         <code>@openpiano/mcp</code> (stdio and Streamable HTTP).
@@ -240,8 +239,8 @@ C,4 G,2 | F,4 C2 | G,4 B,2 | C,6 |`
         <a href="https://www.npmjs.com/package/openpiano"><code>openpiano</code></a> npm CLI over
         stdio (for Claude Code, Claude Desktop, Cursor, or Antigravity) or over Streamable HTTP at
         <code>http://127.0.0.1:4177/mcp</code> via <code>npx -y openpiano mcp --http</code>. Run
-        <code>npx -y openpiano app</code> to launch OpenPiano in Chrome standalone app mode (a
-        chromeless window), or open <code>https://openpiano.net/?mcp=1</code> (<code
+        <code>npx -y openpiano app</code> to launch Piyaster Piano in Chrome standalone app mode (a
+        chromeless window), or open <code>https://piyaster11.github.io/piyaster-piano/?mcp=1</code> (<code
           >npx -y openpiano open</code
         >) to bridge the hosted piano tab to your local MCP server.
       </p>
@@ -264,9 +263,9 @@ C,4 G,2 | F,4 C2 | G,4 B,2 | C,6 |`
 
       <h2>Public REST API &amp; Remote Streamable HTTP MCP</h2>
       <p>
-        OpenPiano exposes a public read-only JSON API described by our
+        Piyaster Piano exposes a public read-only JSON API described by our
         <a href="/openapi.json">OpenAPI 3.1 specification</a> and a live remote Streamable HTTP MCP
-        server at <code>https://openpiano.net/mcp</code>:
+        server at <code>https://piyaster11.github.io/piyaster-piano/mcp</code>:
       </p>
       <ul>
         <li>
@@ -328,7 +327,7 @@ C,4 G,2 | F,4 C2 | G,4 B,2 | C,6 |`
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>OpenPiano — 3D Concert Piano MIDI Player</span>
+        <span>Piyaster Piano — 3D Concert Piano MIDI Player</span>
         <div class="footer-links">
           <a href="/">Player</a>
           <a href="/about">About</a>

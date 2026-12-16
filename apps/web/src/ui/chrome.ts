@@ -281,7 +281,7 @@ export function createChrome(onResize: () => void, onCloseManualPanels?: () => v
       showPieceName(title, composer)
       el('detailTitle').textContent = title
       const label = composer ? composer + ' - ' + title : title
-      document.title = label + ' · OpenPiano'
+      document.title = label + ' · Piyaster Piano'
       const count = score.notes.length
       el('caption').textContent =
         (composer ? composer + ' · ' : '') +
@@ -307,7 +307,7 @@ export function createChrome(onResize: () => void, onCloseManualPanels?: () => v
         creditLine.hidden = false
 
         const deepPath = piecePath(piece)
-        const deepUrl = location.origin + deepPath
+        const deepUrl = new URL(deepPath, location.href).href
         const linkEl = document.createElement('a')
         linkEl.href = deepPath
         linkEl.textContent = deepUrl.replace(/^https?:\/\//, '')

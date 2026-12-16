@@ -1,4 +1,3 @@
-import { inject } from '@vercel/analytics'
 import {
   ChevronsUpDown,
   Clapperboard,
@@ -33,9 +32,7 @@ import { createLibrary } from './ui/library'
 import { bindFileDrop, bindShortcuts } from './ui/shortcuts'
 import { bindPopover, createRadioGroup, createTimeline } from './ui/transport'
 
-if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-  inject({ mode: 'production' })
-}
+// (Vercel Web Analytics removed: not available on GitHub Pages.)
 
 const playerRoot = el('player')
 const canvas = el<HTMLCanvasElement>('scene')
@@ -84,7 +81,9 @@ function syncPieceUrl(piece: Piece | undefined, mode: 'replace' | 'push') {
   const next = new URL(location.href)
   next.searchParams.delete('piece')
   next.searchParams.delete('p')
-  next.pathname = piece ? piecePath(piece) : '/'
+  next.pathname = import.meta.env.BASE_URL
+  const slugParam = piece ? new URL(piecePath(piece), location.href).searchParams.get('piece') : null
+  if (slugParam) next.searchParams.set('piece', slugParam)
   const target = next.pathname + next.search + next.hash
   const current = location.pathname + location.search + location.hash
   if (target === current) return

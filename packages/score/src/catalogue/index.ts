@@ -81,7 +81,7 @@ export function pieceSlug(piece: Pick<Piece, 'path' | 'title'>): string {
 
 /** Canonical deep-link pathname for a built-in piece (e.g. `"/piece/041-fur-elise"`). */
 export const piecePath = (piece: Pick<Piece, 'path' | 'title'>): string =>
-  `/piece/${pieceSlug(piece)}`
+  `${import.meta.env?.BASE_URL ?? '/'}?piece=${pieceSlug(piece)}`
 
 /** Resolve a deep-linked piece from a URL pathname (`/piece/041-fur-elise`) or query (`?piece=041`). */
 export function findPieceFromLocation(
