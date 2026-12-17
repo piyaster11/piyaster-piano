@@ -573,6 +573,44 @@
               >
                 <i data-lucide="list-music"></i><span>Auto-play</span>
               </button>
+              <button
+                class="fav-btn"
+                id="fav"
+                aria-pressed="false"
+                aria-label="Add to favourites"
+                title="Add to favourites"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20.6 4.3 13a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.9 0l.8.8.8-.8a4.8 4.8 0 0 1 6.9 0 4.9 4.9 0 0 1 0 6.9Z"
+                  />
+                </svg>
+              </button>
+              <div class="select playlist-select">
+                <button
+                  class="chip"
+                  id="playlist"
+                  aria-controls="playlists"
+                  aria-expanded="false"
+                  aria-label="Playlist"
+                  title="Playlist: choose what next, previous and auto-play play"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="pl-icon">
+                    <path d="M4 6h16M4 12h10M4 18h10" />
+                    <path d="M17 17.5V10l4-1v7" />
+                    <circle cx="16" cy="18" r="1.6" />
+                    <circle cx="20" cy="16.5" r="1.6" />
+                  </svg>
+                  <span id="playlistName">All pieces</span>
+                </button>
+                <div
+                  class="pop up"
+                  id="playlists"
+                  role="radiogroup"
+                  aria-label="Playlist"
+                  hidden
+                ></div>
+              </div>
             </div>
             <div class="select chooser">
               <button
@@ -588,6 +626,12 @@
                 <span id="composer" hidden></span>
               </button>
               <div class="pop up" id="library" role="group" aria-label="Pieces" hidden>
+                <div
+                  class="playlist-tabs"
+                  id="playlistTabs"
+                  role="radiogroup"
+                  aria-label="Playlist"
+                ></div>
                 <label class="find">
                   <i data-lucide="search"></i>
                   <input

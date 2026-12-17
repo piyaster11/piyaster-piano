@@ -30,6 +30,16 @@ import { createChrome } from './ui/chrome'
 import { button, dialog, el, input } from './ui/dom'
 import { bindExportDialog } from './ui/export-dialog'
 import { createLibrary } from './ui/library'
+import {
+  Favourites,
+  PLAYLISTS,
+  fileKey,
+  loadPlaylist,
+  moodsOf,
+  pieceKey,
+  savePlaylist,
+} from './favplay'
+import type { PlaylistId } from './favplay'
 import { bindFileDrop, bindShortcuts } from './ui/shortcuts'
 import { bindPopover, createRadioGroup, createTimeline } from './ui/transport'
 
@@ -40,7 +50,50 @@ const canvas = el<HTMLCanvasElement>('scene')
 const detailsDialog = dialog('details')
 
 let player: PlayerController
-const library = createLibrary(pieces, (piece) => void player.load(piece, true))
+const favourites = new Favourites()
+let playlistId: PlaylistId = loadPlaylist()
+const playlistLabel = () => PLAYLISTS.find((p) => p.id === playlistId)?.label ?? 'All pieces'
+
+/** The user's own files that are loaded now and marked as favourites. */
+function favouriteFiles(): File[] {
+  const seen = new Set<string>()
+  return player.userFiles.filter((f) => {
+    if (!favourites.has(fileKey(f.name)) || seen.has(f.name)) return false
+    seen.add(f.name)
+    return true
+  })
+}
+/** Built-in pieces of the chosen playlist, or undefined for "All pieces". */
+function playlistPieces(): readonly Piece[] | undefined {
+  if (playlistId === 'all') return undefined
+  if (playlistId === 'favourites') return pieces.filter((p) => favourites.has(pieceKey(p)))
+  return pieces.filter((p) => moodsOf(p).includes(playlistId))
+}
+/** What next / previous / auto-play move through. "All pieces" keeps the old behaviour. */
+function playbackList(): readonly (Piece | File)[] | undefined {
+  const list = playlistPieces()
+  if (!list) return undefined
+  return playlistId === 'favourites' ? [...list, ...favouriteFiles()] : list
+}
+const library = createLibrary(pieces, (piece) => void player.load(piece, true), {
+  isFavourite: (piece) => favourites.has(pieceKey(piece)),
+  toggleFavourite: (piece) => toggleFavourite(pieceKey(piece), piece.title),
+  playlistPieces,
+  emptyText: () =>
+    playlistId === 'favourites'
+      ? 'No favourites yet. Tap the heart on a piece to add it.'
+      : 'No pieces in this playlist.',
+  extraRows: () =>
+    playlistId === 'favourites'
+      ? favouriteFiles().map((file) => ({
+          file,
+          title: file.name.replace(/\.(mid|midi|kar)$/i, ''),
+        }))
+      : [],
+  chooseFile: (file) => void player.load(file, true, '', true, true),
+  isFileFavourite: (file) => favourites.has(fileKey(file.name)),
+  toggleFileFavourite: (file) => toggleFavourite(fileKey(file.name), file.name),
+})
 const closeSpeeds = bindPopover('speed', 'speeds')
 const closeCameras = bindPopover('camera', 'cameras')
 const chrome = createChrome(
@@ -107,8 +160,13 @@ player = new PlayerController({
     if (autoplayOn && !chrome.isAgentMode) player.step(1)
   },
   autoAdvance: () => autoplayOn,
+  playlist: () => {
+    const list = playbackList()
+    return list
+  },
   onPieceChange: (piece) => {
     library.setCurrent(piece)
+    queueMicrotask(() => paintFavButton())
     syncPieceUrl(piece, historyMode)
     historyMode = 'push'
   },
@@ -294,3 +352,100 @@ void Promise.race([
   new Promise((done) => setTimeout(done, 3000)),
 ]).then(() => chrome.setBooted())
 void player.load(first)
+
+// ---- Favourites and playlists ----
+function currentFavKey(): string | undefined {
+  if (player.piece) return pieceKey(player.piece)
+  if (player.file) return fileKey(player.file.name)
+  return undefined
+}
+function paintFavButton() {
+  const key = currentFavKey()
+  const on = favourites.has(key)
+  const btn = button('fav')
+  btn.classList.toggle('on', on)
+  btn.setAttribute('aria-pressed', String(on))
+  btn.disabled = !key
+  const label = on ? 'Remove from favourites' : 'Add to favourites'
+  btn.setAttribute('aria-label', label)
+  btn.title = label
+}
+function toggleFavourite(key: string, name: string) {
+  const on = favourites.toggle(key)
+  chrome.notify((on ? 'Added to favourites: ' : 'Removed from favourites: ') + name, 2200)
+}
+favourites.onChange(() => {
+  paintFavButton()
+  library.refresh()
+  paintPlaylists()
+})
+button('fav').onclick = () => {
+  const key = currentFavKey()
+  if (!key) return
+  toggleFavourite(key, player.piece?.title ?? player.file?.name ?? '')
+}
+
+function paintPlaylists() {
+  const label = playlistLabel()
+  el('playlistName').textContent = label
+  button('playlist').title =
+    'Playlist: ' + label + '. Choose what next, previous and auto-play play'
+  for (const host of [el('playlists'), el('playlistTabs')]) {
+    for (const b of host.querySelectorAll<HTMLButtonElement>('button')) {
+      const id = b.dataset.playlist as PlaylistId
+      b.setAttribute('aria-checked', String(id === playlistId))
+      const count = b.querySelector('.pl-count')
+      if (count) count.textContent = String(playlistSize(id))
+    }
+  }
+}
+function playlistSize(id: PlaylistId): number {
+  if (id === 'all') return pieces.length
+  if (id === 'favourites') return pieces.filter((p) => favourites.has(pieceKey(p))).length
+  return pieces.filter((p) => moodsOf(p).includes(id)).length
+}
+function choosePlaylist(id: PlaylistId) {
+  playlistId = id
+  savePlaylist(id)
+  paintPlaylists()
+  library.refresh()
+  const n = playlistSize(id)
+  chrome.notify(
+    id === 'all'
+      ? 'Playlist: all pieces'
+      : 'Playlist: ' +
+          playlistLabel() +
+          ' (' +
+          n +
+          (n === 1 ? ' piece' : ' pieces') +
+          '). Next, previous and auto-play stay in it.',
+    3200,
+  )
+}
+for (const host of [el('playlists'), el('playlistTabs')]) {
+  if (host.id === 'playlists') {
+    const h = document.createElement('h3')
+    h.textContent = 'Playlist'
+    host.append(h)
+  }
+  for (const p of PLAYLISTS) {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'pl-option'
+    b.dataset.playlist = p.id
+    b.setAttribute('role', 'radio')
+    const name = document.createElement('span')
+    name.textContent = p.id === 'favourites' ? '\u2665 ' + p.label : p.label
+    const count = document.createElement('span')
+    count.className = 'pl-count'
+    b.append(name, count)
+    b.onclick = () => {
+      choosePlaylist(p.id)
+      if (host.id === 'playlists') closePlaylists(true)
+    }
+    host.append(b)
+  }
+}
+const closePlaylists = bindPopover('playlist', 'playlists')
+paintPlaylists()
+paintFavButton()

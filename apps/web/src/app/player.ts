@@ -21,6 +21,8 @@ export interface PlayerDeps {
   onEnded?: () => void
   /** Whether auto-play is on; tells next/previous if a step may start playback. */
   autoAdvance?: () => boolean
+  /** Pieces of the chosen playlist, or undefined for the whole library. */
+  playlist?: () => readonly (Piece | File)[] | undefined
 }
 
 /** The time that the hands take to move from the old score to the new score, in milliseconds. */
@@ -38,6 +40,8 @@ export class PlayerController {
   private readonly onSpeedChange: ((speed: number) => void) | undefined
   private readonly onEnded: (() => void) | undefined
   private readonly autoAdvance: (() => boolean) | undefined
+  private readonly playlist: (() => readonly (Piece | File)[] | undefined) | undefined
+  private currentFile: File | undefined
   /** Files the user opened together; they play as a queue while a user file is loaded. */
   private userQueue: File[] = []
   private userIndex = -1
@@ -81,6 +85,7 @@ export class PlayerController {
     this.onSpeedChange = deps.onSpeedChange
     this.onEnded = deps.onEnded
     this.autoAdvance = deps.autoAdvance
+    this.playlist = deps.playlist
     this.currentView = deps.chrome.motionReduced ? 'treble' : 'auto'
 
     this.chrome.setCamera(this.currentView)
@@ -127,6 +132,14 @@ export class PlayerController {
   }
   get piece(): Piece | undefined {
     return this.currentPiece
+  }
+  /** The user's file that is loaded, if the current score is not a built-in piece. */
+  get file(): File | undefined {
+    return this.currentPiece ? undefined : this.currentFile
+  }
+  /** Files the user opened together, in queue order. */
+  get userFiles(): readonly File[] {
+    return this.userQueue
   }
   get label(): string {
     return this.scoreLabel
@@ -277,6 +290,30 @@ export class PlayerController {
       return
     }
     const start = this.isPlaying || this.autoStarting || !!this.autoAdvance?.()
+    // A chosen playlist (Favourites or a mood) decides what comes next, and loops.
+    const list = this.playlist?.()
+    if (list) {
+      if (!list.length) {
+        this.chrome.notify('This playlist is empty. Mark pieces with the heart first.', 4000)
+        return
+      }
+      const here: Piece | File | undefined = this.currentPiece ?? this.currentFile
+      let at = here ? list.indexOf(here) : -1
+      if (at < 0 && this.currentFile) {
+        // The same file opened again is a new File object: match it by name.
+        const name = this.currentFile.name
+        at = list.findIndex((x) => x instanceof File && x.name === name)
+      }
+      const target =
+        at >= 0
+          ? list[(at + direction + list.length) % list.length]
+          : direction > 0
+            ? list[0]
+            : list[list.length - 1]
+      if (target instanceof File) void this.load(target, start, '', start, true)
+      else void this.load(target, start)
+      return
+    }
     // A queue of the user's own files: step through it and loop at the ends.
     if (!this.currentPiece && this.userQueue.length > 0 && this.userIndex >= 0) {
       const n = this.userQueue.length
@@ -341,6 +378,7 @@ export class PlayerController {
     const replaced: LoadReport = { error: 'A newer score replaced this score.', warnings: [] }
     const seq = ++this.loadToken
     const piece = source instanceof File ? undefined : source
+    this.currentFile = source instanceof File ? source : undefined
     this.autoStarting = start
     this.chrome.clearNotice()
     this.loadAbort?.abort()

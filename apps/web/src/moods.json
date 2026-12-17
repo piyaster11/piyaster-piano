@@ -1,0 +1,1334 @@
+{
+  "about": "Mood playlists for the built-in classical pieces. 'curated' = assigned by hand from the key in the title, tempo/character markings (Allegro, Adagio, Presto, funebre...) and the well-known character of the piece. Pieces without a curated entry fall back to major key -> happy, minor key -> sad; pieces with neither are left out of mood playlists. A piece can be in several moods.",
+  "moods": ["happy", "exciting", "sad", "calm", "romantic", "dreamy", "epic"],
+  "pieces": {
+    "001": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "002": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "003": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "004": {
+      "moods": ["romantic"],
+      "basis": "curated"
+    },
+    "005": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "006": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "007": {
+      "moods": ["romantic"],
+      "basis": "curated"
+    },
+    "008": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "009": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "010": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "011": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "012": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "013": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "014": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "015": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "016": {
+      "moods": ["sad"],
+      "basis": "minor-key fallback"
+    },
+    "017": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "018": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "019": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "020": {
+      "moods": ["sad", "calm"],
+      "basis": "curated"
+    },
+    "021": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "022": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "023": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "024": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "025": {
+      "moods": ["happy"],
+      "basis": "major-key fallback"
+    },
+    "026": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "027": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "028": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "029": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "030": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "031": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "032": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "033": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "034": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "035": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "036": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "037": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "038": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "039": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "040": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "041": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "042": {
+      "moods": ["sad"],
+      "basis": "minor-key fallback"
+    },
+    "043": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "044": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "045": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "046": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "047": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "048": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "049": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "050": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "051": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "052": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "053": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "054": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "055": {
+      "moods": ["happy"],
+      "basis": "major-key fallback"
+    },
+    "056": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "057": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "058": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "059": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "060": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "061": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "062": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "063": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "064": {
+      "moods": ["happy"],
+      "basis": "major-key fallback"
+    },
+    "065": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "066": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "067": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "068": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "069": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "070": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "071": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "072": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "073": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "074": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "075": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "076": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "077": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "078": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "079": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "080": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "081": {
+      "moods": ["romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "082": {
+      "moods": ["sad"],
+      "basis": "minor-key fallback"
+    },
+    "083": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "084": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "085": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "086": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "087": {
+      "moods": ["sad", "calm", "romantic"],
+      "basis": "curated"
+    },
+    "088": {
+      "moods": ["calm", "romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "089": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "090": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "091": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "092": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "093": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "094": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "095": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "096": {
+      "moods": ["sad"],
+      "basis": "minor-key fallback"
+    },
+    "097": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "098": {
+      "moods": ["sad"],
+      "basis": "minor-key fallback"
+    },
+    "099": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "100": {
+      "moods": ["sad"],
+      "basis": "minor-key fallback"
+    },
+    "101": {
+      "moods": ["calm", "romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "102": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "103": {
+      "moods": ["calm", "romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "104": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "105": {
+      "moods": ["romantic"],
+      "basis": "curated"
+    },
+    "106": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "107": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "108": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "109": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "110": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "111": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "112": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "113": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "114": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "115": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "116": {
+      "moods": ["sad", "epic"],
+      "basis": "curated"
+    },
+    "117": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "118": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "119": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "120": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "121": {
+      "moods": ["romantic"],
+      "basis": "curated"
+    },
+    "122": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "123": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "124": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "125": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "126": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "127": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "128": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "129": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "130": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "131": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "132": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "133": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "134": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "135": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "136": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "137": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "138": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "139": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "140": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "141": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "142": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "143": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "144": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "145": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "146": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "147": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "148": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "149": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "150": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "151": {
+      "moods": ["romantic"],
+      "basis": "curated"
+    },
+    "152": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "153": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "154": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "155": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "156": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "157": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "158": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "159": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "160": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "161": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "162": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "163": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "164": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "165": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "166": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "167": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "168": {
+      "moods": ["sad", "romantic"],
+      "basis": "curated"
+    },
+    "169": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "170": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "171": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "172": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "173": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "174": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "175": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "176": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "177": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "178": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "179": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "180": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "181": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "182": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "183": {
+      "moods": ["happy", "exciting"],
+      "basis": "curated"
+    },
+    "184": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "185": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "186": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "187": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "188": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "189": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "190": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "191": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "192": {
+      "moods": ["romantic"],
+      "basis": "curated"
+    },
+    "193": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "194": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "195": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "196": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "197": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "198": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "199": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "200": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "201": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "202": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "203": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "204": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "205": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "206": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "207": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "208": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "209": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "210": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "211": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "212": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "213": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "214": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "215": {
+      "moods": ["sad", "calm"],
+      "basis": "curated"
+    },
+    "216": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "217": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "218": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "219": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "220": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "221": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "222": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "223": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "224": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "225": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "226": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "227": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "228": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "229": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "230": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "231": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "232": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "233": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "234": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "235": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "236": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "237": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "238": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "239": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "240": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "241": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "242": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "243": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "244": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "245": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "246": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "247": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "248": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "249": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "250": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "251": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "252": {
+      "moods": ["sad", "epic"],
+      "basis": "curated"
+    },
+    "253": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "254": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "255": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "256": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "257": {
+      "moods": ["happy"],
+      "basis": "major-key fallback"
+    },
+    "258": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "259": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "260": {
+      "moods": ["happy"],
+      "basis": "major-key fallback"
+    },
+    "261": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "262": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "263": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "264": {
+      "moods": ["dreamy"],
+      "basis": "curated"
+    },
+    "265": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "266": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "267": {
+      "moods": ["happy", "exciting"],
+      "basis": "curated"
+    },
+    "268": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "269": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "270": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "271": {
+      "moods": ["exciting", "epic"],
+      "basis": "curated"
+    },
+    "272": {
+      "moods": ["sad", "calm"],
+      "basis": "curated"
+    },
+    "273": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "274": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "275": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "276": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "277": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "278": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "279": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "280": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "281": {
+      "moods": ["exciting", "sad"],
+      "basis": "curated"
+    },
+    "282": {
+      "moods": ["sad", "calm"],
+      "basis": "curated"
+    },
+    "283": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "284": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "285": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "286": {
+      "moods": ["calm", "romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "287": {
+      "moods": ["happy"],
+      "basis": "major-key fallback"
+    },
+    "288": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "289": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "290": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "291": {
+      "moods": ["sad"],
+      "basis": "minor-key fallback"
+    },
+    "292": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "293": {
+      "moods": ["sad", "calm"],
+      "basis": "curated"
+    },
+    "294": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "295": {
+      "moods": ["happy"],
+      "basis": "major-key fallback"
+    },
+    "296": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "297": {
+      "moods": ["calm", "romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "298": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "299": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "300": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "301": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "302": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "303": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "304": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "305": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "306": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "307": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "308": {
+      "moods": ["calm", "dreamy"],
+      "basis": "curated"
+    },
+    "309": {
+      "moods": ["calm", "romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "310": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "311": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "312": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "313": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "314": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "315": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "316": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "317": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "318": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "319": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "320": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "321": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "322": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "323": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "324": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "325": {
+      "moods": ["calm", "romantic", "dreamy"],
+      "basis": "curated"
+    },
+    "326": {
+      "moods": ["calm", "romantic"],
+      "basis": "curated"
+    },
+    "327": {
+      "moods": ["calm"],
+      "basis": "curated"
+    },
+    "328": {
+      "moods": ["happy"],
+      "basis": "curated"
+    },
+    "329": {
+      "moods": ["exciting"],
+      "basis": "curated"
+    },
+    "330": {
+      "moods": ["sad"],
+      "basis": "curated"
+    },
+    "331": {
+      "moods": [],
+      "basis": "unassigned"
+    },
+    "332": {
+      "moods": ["calm"],
+      "basis": "curated"
+    }
+  }
+}

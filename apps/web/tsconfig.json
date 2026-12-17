@@ -14,5 +14,5 @@
     { "path": "../../packages/stage" },
     { "path": "../../packages/agent" }
   ],
-  "include": ["src/**/*.ts", "vite.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.json", "vite.config.ts"]
 }
