@@ -67,6 +67,9 @@ export function bindShortcuts({ player, chrome, library, closePopovers }: Shortc
     } else if (key === 'p') {
       if (chrome.isAgentMode) return
       player.step(-1)
+    } else if (key === 'a') {
+      if (chrome.isAgentMode) return
+      button('autoplay').click()
     } else if (key === 'c') {
       const all = Object.keys(labels) as View[]
       const next = all[(all.indexOf(player.view) + 1) % all.length]
@@ -95,9 +98,9 @@ export function bindFileDrop({ player, chrome, detailsDialog, movieDialog }: Fil
   button('open').onclick = browse
   document.querySelector<HTMLButtonElement>('[data-open]')!.onclick = browse
   fileInput.onchange = () => {
-    const file = fileInput.files?.[0]
+    const files = [...(fileInput.files ?? [])]
     fileInput.value = ''
-    if (file && !chrome.isAgentMode) void player.load(file)
+    if (files.length && !chrome.isAgentMode) void player.loadFiles(files)
   }
 
   document.addEventListener('dragover', (event) => {
@@ -116,9 +119,8 @@ export function bindFileDrop({ player, chrome, detailsDialog, movieDialog }: Fil
     if (chrome.isAgentMode || player.rendering) return
     const files = event.dataTransfer?.files
     if (!files?.length) return
-    if (files.length !== 1) return chrome.notify('Drop one MIDI file at a time.')
     detailsDialog.close()
     movieDialog.close()
-    void player.load(files[0])
+    void player.loadFiles([...files])
   })
 }

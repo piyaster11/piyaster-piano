@@ -17,6 +17,10 @@ export interface PlayerDeps {
   onPieceChange: (piece?: Piece) => void
   onViewChange?: (view: View) => void
   onSpeedChange?: (speed: number) => void
+  /** Called once when a score plays to its end (not when paused). */
+  onEnded?: () => void
+  /** Whether auto-play is on; tells next/previous if a step may start playback. */
+  autoAdvance?: () => boolean
 }
 
 /** The time that the hands take to move from the old score to the new score, in milliseconds. */
@@ -32,6 +36,11 @@ export class PlayerController {
   private readonly onPieceChange: (piece?: Piece) => void
   private readonly onViewChange: ((view: View) => void) | undefined
   private readonly onSpeedChange: ((speed: number) => void) | undefined
+  private readonly onEnded: (() => void) | undefined
+  private readonly autoAdvance: (() => boolean) | undefined
+  /** Files the user opened together; they play as a queue while a user file is loaded. */
+  private userQueue: File[] = []
+  private userIndex = -1
   private readonly mobile = detectMobileTier()
   private readonly stageReady: Promise<Stage>
 
@@ -70,6 +79,8 @@ export class PlayerController {
     this.onPieceChange = deps.onPieceChange
     this.onViewChange = deps.onViewChange
     this.onSpeedChange = deps.onSpeedChange
+    this.onEnded = deps.onEnded
+    this.autoAdvance = deps.autoAdvance
     this.currentView = deps.chrome.motionReduced ? 'treble' : 'auto'
 
     this.chrome.setCamera(this.currentView)
@@ -265,13 +276,49 @@ export class PlayerController {
       this.seek(0, this.isPlaying)
       return
     }
+    const start = this.isPlaying || this.autoStarting || !!this.autoAdvance?.()
+    // A queue of the user's own files: step through it and loop at the ends.
+    if (!this.currentPiece && this.userQueue.length > 0 && this.userIndex >= 0) {
+      const n = this.userQueue.length
+      this.userIndex = (this.userIndex + direction + n) % n
+      void this.load(this.userQueue[this.userIndex], start, '', start, true)
+      return
+    }
     const index = this.currentPiece
       ? this.pieces.indexOf(this.currentPiece)
       : direction > 0
         ? -1
         : 0
     const next = this.pieces[(index + direction + this.pieces.length) % this.pieces.length]
-    void this.load(next, this.isPlaying || this.autoStarting)
+    void this.load(next, start)
+  }
+
+  /** True while one of the user's own files (not a built-in piece) is loaded. */
+  get inUserQueue() {
+    return !this.currentPiece && this.userIndex >= 0 && this.userQueue.length > 0
+  }
+
+  get userQueueSize() {
+    return this.inUserQueue ? this.userQueue.length : 0
+  }
+
+  /** Open one or more user MIDI files. Several files become a queue in the given order. */
+  async loadFiles(files: readonly File[], start = false): Promise<LoadReport> {
+    const list = files.filter((f) => /\.(mid|midi|kar)$/i.test(f.name) || /midi/i.test(f.type))
+    if (!list.length) {
+      this.chrome.notify('Choose a MIDI file (.mid, .midi or .kar).')
+      return { error: 'No MIDI file.', warnings: [] }
+    }
+    this.userQueue = list
+    this.userIndex = 0
+    const report = await this.load(list[0], start, '', start, true)
+    if (list.length > 1 && !report.error)
+      this.chrome.notify(
+        `${list.length} MIDI files queued` +
+          (this.autoAdvance?.() ? '.' : '. Turn on Auto-play to play them one after another.'),
+        5000,
+      )
+    return report
   }
 
   /** Load a user MIDI file or built-in piece. `credit` is the composer for a non-library score. */
@@ -280,7 +327,14 @@ export class PlayerController {
     start = false,
     credit = '',
     smooth = start,
+    keepQueue = false,
   ): Promise<LoadReport> {
+    if (source instanceof File && !keepQueue) {
+      this.userQueue = [source]
+      this.userIndex = 0
+    } else if (!(source instanceof File)) {
+      this.userIndex = -1
+    }
     if (this.isRendering) {
       return { error: 'The player makes a video now. Try again later.', warnings: [] }
     }
@@ -517,7 +571,12 @@ export class PlayerController {
     // Sample the audio clock on each display refresh, including slow replay.
     this.draw(this.piano.time)
     if (this.piano.playing) this.animationFrame = requestAnimationFrame(() => this.tick())
-    else this.stop()
+    else {
+      const ended =
+        !!this.scoreData && !this.isLoading && this.piano.time >= this.scoreData.duration - 0.05
+      this.stop()
+      if (ended) this.onEnded?.()
+    }
   }
 
   private animateTransition() {

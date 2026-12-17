@@ -468,7 +468,13 @@
           <span class="wordmark">Piyaster Piano</span>
         </div>
         <div class="files">
-          <input type="file" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" id="file" hidden />
+          <input
+            type="file"
+            accept=".mid,.midi,.kar,audio/midi,audio/x-midi"
+            id="file"
+            multiple
+            hidden
+          />
           <button
             class="pill agent-reenter"
             id="enterAgent"
@@ -557,6 +563,15 @@
               </button>
               <button id="next" aria-label="Next piece" title="Next piece (N)">
                 <i data-lucide="skip-forward"></i>
+              </button>
+              <button
+                class="chip"
+                id="autoplay"
+                aria-pressed="false"
+                aria-label="Auto-play next song"
+                title="Auto-play: when a song ends, play the next one (A)"
+              >
+                <i data-lucide="list-music"></i><span>Auto-play</span>
               </button>
             </div>
             <div class="select chooser">

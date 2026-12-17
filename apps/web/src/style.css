@@ -2262,3 +2262,57 @@ progress::-moz-progress-bar {
 .about-credit a {
   color: #c9a54c;
 }
+
+/* Auto-play toggle: a gold outline chip beside the next button. */
+#autoplay {
+  margin-left: 4px;
+  min-height: 34px;
+  padding-inline: 12px;
+  gap: 7px;
+  border-color: #c9a54c80;
+  color: #d9c28e;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#autoplay svg {
+  width: 16px;
+  height: 16px;
+  color: #c9a54c;
+}
+#autoplay:not(:disabled):hover {
+  border-color: #e8cd80;
+  background: #c9a54c1f;
+  color: #f4e0a0;
+}
+#autoplay[aria-pressed='true'] {
+  border-color: #e8cd80;
+  color: #1a1206;
+  background: linear-gradient(
+    135deg,
+    #f4e0a0 0%,
+    #dcbb62 28%,
+    #c9a54c 55%,
+    #e8cd80 85%,
+    #c9a54c 100%
+  );
+  box-shadow:
+    0 0 0 1px #c9a54c66,
+    0 0 14px #c9a54c55,
+    inset 0 1px 0 #fff3c8aa;
+}
+#autoplay[aria-pressed='true'] svg {
+  color: #1a1206;
+}
+@media (max-width: 760px), (orientation: portrait) {
+  #autoplay {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+  #autoplay span {
+    display: none;
+  }
+}

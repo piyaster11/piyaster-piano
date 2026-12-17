@@ -4,6 +4,7 @@ import {
   FileMusic,
   Hand,
   Info,
+  ListMusic,
   Maximize,
   Minimize,
   Pause,
@@ -102,6 +103,10 @@ player = new PlayerController({
   pieces,
   chrome,
   timeline,
+  onEnded: () => {
+    if (autoplayOn && !chrome.isAgentMode) player.step(1)
+  },
+  autoAdvance: () => autoplayOn,
   onPieceChange: (piece) => {
     library.setCurrent(piece)
     syncPieceUrl(piece, historyMode)
@@ -153,6 +158,39 @@ document.querySelectorAll<HTMLButtonElement>('[data-close]').forEach((btn) => {
   if (dlg && dlg.id !== 'movie') btn.onclick = () => dlg.close()
 })
 
+// Auto-play: when a song ends, the next one starts. The choice is remembered in this browser.
+const AUTOPLAY_KEY = 'piyaster-piano-autoplay'
+let autoplayOn = false
+try {
+  autoplayOn = localStorage.getItem(AUTOPLAY_KEY) === 'on'
+} catch {
+  // Storage can be unavailable (private mode); auto-play then starts off.
+}
+function setAutoplay(on: boolean, announce = false) {
+  autoplayOn = on
+  const btn = button('autoplay')
+  btn.setAttribute('aria-pressed', String(on))
+  btn.title = on
+    ? 'Auto-play is on: the next song starts when this one ends (A)'
+    : 'Auto-play: when a song ends, play the next one (A)'
+  try {
+    localStorage.setItem(AUTOPLAY_KEY, on ? 'on' : 'off')
+  } catch {
+    // Ignore storage errors.
+  }
+  if (announce)
+    chrome.notify(
+      on
+        ? player.userQueueSize > 1
+          ? 'Auto-play on: your MIDI files play one after another, then loop.'
+          : 'Auto-play on: the next piece starts when this one ends.'
+        : 'Auto-play off',
+      2600,
+    )
+}
+button('autoplay').onclick = () => setAutoplay(!autoplayOn, true)
+setAutoplay(autoplayOn)
+
 // Display mode toggles
 button('full').onclick = async () => {
   try {
@@ -198,6 +236,7 @@ createIcons({
     ChevronsUpDown,
     FileMusic,
     Info,
+    ListMusic,
     Search,
     X,
     Clapperboard,
